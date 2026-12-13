@@ -1,5 +1,13 @@
-import bisect,glob;m,=glob.glob('/input/*');o=open(m.replace('in','out'),'w');next(p:=map(int,open(m).read().split()))
-for a in p:
- i=[]
- while a:a-=1;l=next(p);t=bisect.bisect(i,l-1);i[t:t+1]=l,
- print(len(i),file=o)
+
+import bisect, glob
+b, = glob.glob('/input/*')
+out = open(b.replace('in', 'out'), 'w')
+n = map(int, open(b).read().split())
+next(n)
+for row in n:
+    rows = []
+    for start in range(row):
+        total = next(n)
+        start = bisect.bisect(rows, total - 1)
+        rows[start:start + 1] = total,
+    print(len(rows), file = out)
